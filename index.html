@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Tiiinuuu ❤️</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:sans-serif;
+}
+
+body{
+  min-height:100vh;
+  padding:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+  transition:1s;
+}
+
+/* themes */
+.t1{background:linear-gradient(135deg,#ff758c,#ff7eb3);}
+.t2{background:linear-gradient(135deg,#667eea,#764ba2);}
+.t3{background:linear-gradient(135deg,#ff9a9e,#fad0c4);}
+.t4{background:linear-gradient(135deg,#ff6a88,#ff99ac);}
+
+/* card */
+.card{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+}
+
+h1{
+  font-size:20px;
+  margin-bottom:20px;
+  line-height:1.5;
+}
+
+/* buttons */
+button{
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  border:none;
+  border-radius:25px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.primary{
+  background:#ff2e63;
+  color:white;
+}
+
+.white{
+  background:white;
+  color:#ff2e63;
+  position:relative;
+}
+
+/* popup */
+.popup{
+  position:fixed;
+  top:15px;
+  background:white;
+  color:#ff2e63;
+  padding:8px 15px;
+  border-radius:15px;
+  display:none;
+}
+
+/* fullscreen video */
+.videoWrap{
+  position:fixed;
+  inset:0;
+  background:black;
+}
+
+video{
+  width:100vw;
+  height:100vh;
+  object-fit:cover;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  animation:rise 5s linear infinite;
+}
+@keyframes rise{
+  from{transform:translateY(100vh);opacity:1}
+  to{transform:translateY(-10vh);opacity:0}
+}
+</style>
+</head>
+
+<body class="t1">
+
+<div class="popup" id="popup">Wrong 😜</div>
+
+<div class="card" id="box">
+  <h1>💌 Surprise for answering all my questions</h1>
+  <button class="primary" onclick="q1()">Start 💕</button>
+</div>
+
+<script>
+var body=document.body;
+var box=document.getElementById("box");
+var popup=document.getElementById("popup");
+
+/* popup */
+function showPopup(text){
+  popup.innerHTML=text;
+  popup.style.display="block";
+  setTimeout(function(){
+    popup.style.display="none";
+  },1000);
+}
+
+/* question 1 */
+function q1(){
+  body.className="t1";
+
+  box.innerHTML =
+  '<h1>Heyy Tiiinuu ❤️<br>Kya tum mujhse pyaar krti hoo?</h1>'+
+  '<button class="primary" onclick="q2()">Yes 💕</button>'+
+  '<button id="noBtn" class="white">No 😜</button>';
+
+  var no=document.getElementById("noBtn");
+
+  no.onmouseover = move;
+  no.ontouchstart = move;
+
+  function move(){
+    var x=Math.random()*150-75;
+    var y=Math.random()*120-60;
+    no.style.transform="translate("+x+"px,"+y+"px)";
+  }
+}
+
+/* question 2 */
+function q2(){
+  body.className="t2";
+
+  box.innerHTML =
+  '<h1>Tum apne Keshav se kitna pyaar krti hoo? 💖</h1>'+
+  '<button onclick="fail()">Ni krti hu</button>'+
+  '<button onclick="fail()">Thora sa</button>'+
+  '<button onclick="fail()">Boht jda</button>'+
+  '<button class="primary" onclick="q3()">Unlimited ♾️</button>';
+}
+
+function fail(){
+  showPopup("Fail 😂 Try Again");
+}
+
+/* question 3 */
+function q3(){
+  body.className="t3";
+
+  box.innerHTML =
+  '<h1>Phli baar hum kab mile the?</h1>'+
+  '<button onclick="fail()">10 July</button>'+
+  '<button onclick="fail()">14 July</button>'+
+  '<button onclick="fail()">8 July</button>'+
+  '<button class="primary" onclick="q4()">16 July</button>';
+}
+
+/* question 4 */
+function q4(){
+  body.className="t4";
+
+  box.innerHTML =
+  '<h1>Mujhe tum pasand ho ya Murga Bhaat? 😂</h1>'+
+  '<button onclick="final()">Tum ❤️</button>'+
+  '<button onclick="final()">Murga Bhaat 🍗</button>';
+}
+
+/* final screen */
+function final(){
+
+  box.remove();
+
+  var wrap=document.createElement("div");
+  wrap.className="videoWrap";
+
+  wrap.innerHTML =
+  '<video src="love.mp4" autoplay muted loop playsinline></video>'+
+  '<h1 style="position:absolute;bottom:50px;width:100%;text-align:center;text-shadow:0 0 20px pink;">'+
+  'Happy Promise Day My Love ❤️<br>I Love You Forever Tiiinuuu</h1>';
+
+  document.body.appendChild(wrap);
+
+  hearts();
+}
+
+/* hearts animation */
+function hearts(){
+  setInterval(function(){
+    var h=document.createElement("div");
+    h.innerHTML="❤️";
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(function(){h.remove();},5000);
+  },300);
+}
+</script>
+
+</body>
+</html>
